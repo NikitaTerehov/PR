@@ -20,5 +20,9 @@ class AppConfig(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=(env_path /'.env', env_path / '.env.local'))
 
+    @property
+    def url(self) -> str:
+        return f"postgresql+asyncpg://{self.user}:{self.password}@{self.host}:{self.port}/{self.db_name}"
 
-app_config = AppConfig()
+
+app_config = AppConfig()  # type: ignore

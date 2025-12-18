@@ -8,20 +8,21 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from src.app_config import app_config
-from src.infra.postgres.models.base import Base
+from src.infra.postgres.models.author import Base  # noqa
+from src.infra.postgres.models.book import Base  # noqa
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-config.set_main_option(
-    "sqlalchemy.url",
-    app_config.uri,
-)
-
 target_metadata = Base.metadata
-from src.infra.postgres.models import *  # noqa: E402, F403
+
+# other values from the config, defined by the needs of env.py,
+# can be acquired:
+# my_important_option = config.get_main_option("my_important_option")
+# ... etc.
+config.set_main_option("sqlalchemy.url", app_config.url)
 
 
 def run_migrations_offline() -> None:
